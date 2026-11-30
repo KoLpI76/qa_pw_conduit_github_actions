@@ -46,7 +46,7 @@ jobs:
 
   generate-and-publish-report:
     needs: run-api-tests
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
     runs-on: ubuntu-latest
 
     permissions:
@@ -91,6 +91,5 @@ jobs:
           path: _site
 
       - name: Deploy to GitHub Pages
-        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
         id: deployment
         uses: actions/deploy-pages@v4
